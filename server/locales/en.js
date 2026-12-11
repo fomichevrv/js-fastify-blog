@@ -43,6 +43,25 @@ export default {
           placeholder: "Enter article content",
         },
       },
+      comment: {
+        create: {
+          success: "Comment was added",
+          error: "Failed to add comment",
+        },
+      },
+      comments: {
+        header: "Comments",
+        empty: "No comments yet",
+        form: {
+          authorName: {
+            label: "Your name",
+          },
+          body: {
+            label: "Comment",
+          },
+          submit: "Add comment",
+        },
+      },
       articles: {
         index: {
           header: "Articles",
