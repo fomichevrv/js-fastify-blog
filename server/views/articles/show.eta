@@ -1,2 +1,8 @@
 <% layout("../layouts/application", { header: it.article.title }) %>
 <%~ include("../mixins/article", { content: it.article.content }) %>
+<%~ include("../mixins/comments", {
+  article: it.article,
+  comments: it.comments,
+  comment: it.comment,
+  errors: it.errors,
+}) %>

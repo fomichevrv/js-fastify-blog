@@ -46,6 +46,25 @@ export default {
           placeholder: "Введите содержимое статьи",
         },
       },
+      comment: {
+        create: {
+          success: "Комментарий добавлен",
+          error: "Не удалось добавить комментарий",
+        },
+      },
+      comments: {
+        header: "Комментарии",
+        empty: "Комментариев пока нет",
+        form: {
+          authorName: {
+            label: "Ваше имя",
+          },
+          body: {
+            label: "Комментарий",
+          },
+          submit: "Добавить комментарий",
+        },
+      },
       articles: {
         index: {
           header: "Статьи",

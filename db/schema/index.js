@@ -1,4 +1,4 @@
-import { integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { index, integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 // Диалект один, PostgreSQL: локально его роль играет PGlite (тот же postgres,
 // собранный в WebAssembly), на деплое настоящий сервер. Раньше диалектов было
@@ -15,4 +15,20 @@ export const articles = pgTable("articles", {
   updatedAt: timestamp("updated_at", { mode: "string" }).notNull().defaultNow(),
 });
 
-export default { articles };
+// Комментарии живут рядом со статьями и удаляются вместе с ними на уровне БД:
+// так не нужно помнить о ручной очистке в маршруте удаления статьи.
+export const comments = pgTable(
+  "comments",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    articleId: integer("article_id")
+      .notNull()
+      .references(() => articles.id, { onDelete: "cascade" }),
+    authorName: text("author_name").notNull(),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at", { mode: "string" }).notNull().defaultNow(),
+  },
+  (table) => [index("comments_article_id_idx").on(table.articleId)],
+);
+
+export default { articles, comments };

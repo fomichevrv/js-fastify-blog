@@ -1,0 +1,46 @@
+<%
+  const comments = it.comments ?? [];
+  const comment = it.comment ?? { authorName: '', body: '' };
+  const errors = it.errors ?? [];
+%>
+<section class="mt-10 border-t border-gray-200 pt-6">
+  <h2 class="mb-4 text-2xl font-bold"><%= it.t('views.comments.header') %></h2>
+
+  <% if (comments.length === 0) { %>
+  <p class="mb-6 text-gray-600"><%= it.t('views.comments.empty') %></p>
+  <% } else { %>
+  <div class="mb-8 space-y-6">
+    <% comments.forEach((entry) => { %>
+    <article class="border-b border-gray-200 pb-4">
+      <div class="mb-2 flex items-baseline justify-between gap-4">
+        <span class="font-medium"><%= entry.authorName %></span>
+        <time class="text-sm text-gray-500"><%= it.formatDate(entry.createdAt) %></time>
+      </div>
+      <div class="text-gray-800">
+        <% entry.body.split('\n').forEach((line) => { %>
+        <p class="mb-2"><%= line %></p>
+        <% }) %>
+      </div>
+    </article>
+    <% }) %>
+  </div>
+  <% } %>
+
+  <form action="<%= it.route('articleComments', { id: it.article.id }) %>" method="post">
+    <%~ include("./input", {
+      entity: comment,
+      propertyName: 'authorName',
+      labelKey: 'views.comments.form.authorName.label',
+      errors,
+      type: 'text',
+    }) %>
+    <%~ include("./textarea", {
+      entity: comment,
+      propertyName: 'body',
+      labelKey: 'views.comments.form.body.label',
+      errors,
+      rows: 4,
+    }) %>
+    <%~ include("./submit", { value: it.t('views.comments.form.submit') }) %>
+  </form>
+</section>
